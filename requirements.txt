@@ -1,7 +1,9 @@
+# PyAV must come as a prebuilt wheel; building it from source needs a C compiler and ffmpeg.
+--only-binary av
 requests>=2.31
 icalendar>=5.0
 python-dotenv>=1.0
 tzdata>=2024.1
 faster-whisper>=1.0
-# faster-whisper 1.2.1은 PyAV 15+에서 오디오를 못 읽음 (metadata_errors 인자 제거됨)
+# faster-whisper 1.2.x cannot decode audio with PyAV 15+ (the metadata_errors argument was removed)
 av>=12,<15

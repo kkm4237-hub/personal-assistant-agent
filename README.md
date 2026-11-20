@@ -38,13 +38,18 @@ scheduled/     prompts for the two scheduled tasks
 tests/         offline tests for the deterministic parts
 eval/          labeled extraction eval: inputs, gold, scorer, results
 run.ps1        runs the CLI inside .venv (Windows)
+install.bat    double-click installer (runs install.ps1)
 ```
 
-## Setup (Windows, ~20 min)
+## Setup (Windows, ~20–30 min)
 
-Requirements: Claude desktop app (Code tab, for scheduled tasks), Python 3.10+, a Notion account, Google Drive for desktop, an Android phone with call recording (tested design: Samsung One UI 7+).
+Requirements: a Windows PC, the Claude desktop app (Code tab, for scheduled tasks), a Notion account. Optional: an Android phone with call recording (designed for Samsung One UI 7+) plus Google Drive for desktop; Gmail and/or Outlook; Canvas. Python is installed automatically if missing.
 
-1. `python -m venv .venv` → `.venv\Scripts\pip install -r requirements.txt` → copy `.env.example` to `.env`.
+**Easiest:** download the ZIP (Code → Download ZIP), unzip it, open the folder in the Claude desktop app's **Code** tab and type **"set it up"**. Claude follows the setup procedure in [`CLAUDE.md`](CLAUDE.md): it runs the installer, walks you through each click, never asks you to paste secrets into the chat (it opens `.env` in Notepad instead), and creates the two scheduled tasks. Set `LANGUAGE=en` for English Notion labels and task titles.
+
+**By hand:**
+
+1. Double-click **`install.bat`** (if Windows SmartScreen appears: More info → Run anyway). It installs Python if needed, creates `.venv`, installs the packages, runs the self-test and creates `.env`.
 2. **Notion:** Developer tools → Developer connections → New connection (API token). Put the token in `NOTION_TOKEN`. Create an empty page, add the connection to it (••• → Connections), then `.\run.ps1 setup-notion "<page URL>"`. Set `LANGUAGE=en` first if you want English labels.
 3. **Canvas:** Calendar → Calendar Feed → paste the URL into `CANVAS_ICS_URL` (treat it like a password).
 4. **Calls:** turn on auto call recording on the phone and sync the recordings folder to a Google Drive folder (e.g. with an auto-sync app); set `RECORDINGS_DIR` to that folder as seen on the PC.
