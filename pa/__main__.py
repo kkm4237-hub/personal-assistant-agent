@@ -123,7 +123,7 @@ def cmd_push(args: list[str]) -> int:
         print("사용법: python -m pa push <tasks.json>")
         return 2
     path = Path(args[0])
-    tasks = json.loads(path.read_text(encoding="utf-8"))
+    tasks = json.loads(path.read_text(encoding="utf-8-sig"))  # tolerate a BOM from PowerShell-written files
     if isinstance(tasks, dict):
         tasks = tasks.get("tasks", [])
     n = Notion()

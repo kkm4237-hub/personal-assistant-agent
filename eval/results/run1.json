@@ -1,0 +1,74 @@
+{
+  "E01": [
+    {"title": "Submit revised policy memo on Canvas", "due": "2026-12-01", "note": "Prof. Dana Whitfield asked; cost section needs real numbers"}
+  ],
+  "E02": [],
+  "E03": [],
+  "E04": [],
+  "E05": [
+    {"title": "Send Tuesday's lecture notes to Priya Shah", "due": "2026-11-20", "note": "Priya Shah asked (missed lecture sick); wants them by tonight"}
+  ],
+  "E06": [
+    {"title": "Write data analysis section of group final report", "due": "2026-11-23", "note": "Jonas Berg's proposed split; he drafts intro, Lena does recommendations"}
+  ],
+  "E07": [
+    {"title": "Decide and RSVP for Dean's Holiday Reception", "due": "2026-11-25", "note": "Office of the Dean; reception Thu Dec 3, 5-7pm, Main Hall"}
+  ],
+  "E08": [],
+  "E09": [
+    {"title": "Pay $500 second installment for Winter Ski Trip", "due": "2027-01-05", "note": "Peak Trips payment reminder; 1 of 2 installments paid, pay via account page"}
+  ],
+  "E10": [],
+  "E11": [
+    {"title": "Complete Northwind online assessment", "due": "2026-11-27", "note": "Northwind Talent Team; Policy Analyst internship, 60 min, within 7 days"}
+  ],
+  "E12": [
+    {"title": "Submit spring course preferences in student portal", "due": "2026-12-10", "note": "Registrar notice to first-year students; late = placed in remaining seats"}
+  ],
+  "E13": [
+    {"title": "Decide whether to sign up for alumni mentoring program", "due": "2026-12-07", "note": "Optional. Career Office; 1:1 alum chat over winter break, first-come"}
+  ],
+  "E14": [
+    {"title": "Bring printed agenda to Monday meeting with Alex Kim", "due": "2026-11-23T10:00-05:00", "note": "Alex Kim reminder for Monday 10am meeting"}
+  ],
+  "E15": [],
+  "E16": [],
+  "E17": [
+    {"title": "Read chapter 4 of Urban Policy course reader", "due": "2026-11-25", "note": "Prof. Ortega Canvas announcement; discussed in Wednesday's class"}
+  ],
+  "E18": [
+    {"title": "Email certificate of enrollment to department office", "due": "2026-12-04", "note": "학과 사무실 request for spring 2027 scholarship review"}
+  ],
+  "E19": [
+    {"title": "Tell 민지 which day works for a meal this weekend", "due": null, "note": "민지 asked to get together for a meal this weekend"}
+  ],
+  "E20": [],
+  "E21": [
+    {"title": "Send CV to Dr. Helen Park", "due": "2026-11-23", "note": "Dr. Helen Park asked before advising meeting"},
+    {"title": "Sign up for advising meeting slot with Dr. Helen Park", "due": null, "note": "Dr. Helen Park; calendar link to be sent separately"},
+    {"title": "Read housing vouchers paper from Dr. Helen Park", "due": null, "note": "Dr. Helen Park asked to read attached paper before advising meeting"}
+  ],
+  "E22": [],
+  "E23": [
+    {"title": "Confirm or cancel Bistro Lune reservation", "due": "2026-11-21T19:00-05:00", "note": "TableNow; table for 2, Sat Nov 21 7:00 PM"}
+  ],
+  "E24": [
+    {"title": "Complete online campus safety training", "due": "2026-12-15", "note": "Compliance Office requirement; ~45 min, account hold if not done"}
+  ],
+  "C01": [
+    {"title": "Email organized survey data to 박지수 선배", "due": "2026-11-24", "note": "박지수 선배, call 2026-11-20 15:55; research project survey data"},
+    {"title": "Book meeting room for Dec 2 team meeting", "due": "2026-12-02T14:00-05:00", "note": "박지수 선배, call 2026-11-20 15:55; team meeting Dec 2 2pm"},
+    {"title": "Prepare 5 results summary slides for team meeting", "due": "2026-12-02T14:00-05:00", "note": "박지수 선배, call 2026-11-20 15:55; slide count (전사 불확실)"}
+  ],
+  "C02": [
+    {"title": "Be home to let plumber in for bathroom sink", "due": "2026-11-24T09:00-05:00", "note": "Landlord Frank Doyle, call 2026-11-20 12:00; plumber Tue 9am-noon"},
+    {"title": "Pay December rent to Frank Doyle", "due": "2026-12-01", "note": "Landlord Frank Doyle, call 2026-11-20 12:00; due by the 1st"}
+  ],
+  "C03": [],
+  "C04": [
+    {"title": "Send presentation slides to Sam for review", "due": "2026-11-20", "note": "Promised Sam (project partner), call 2026-11-20 17:20; for tomorrow's talk"}
+  ],
+  "C05": [
+    {"title": "Call Doctor Kwan's office to reschedule Monday appointment", "due": null, "note": "Doctor Kwan's office, call 2026-11-20 10:40; number cut off (전사 불확실)"}
+  ]
+}

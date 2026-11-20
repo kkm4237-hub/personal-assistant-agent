@@ -36,6 +36,7 @@ pa/            Python CLI (python -m pa …)
 CLAUDE.md      the agent's operating procedure and extraction rules
 scheduled/     prompts for the two scheduled tasks
 tests/         offline tests for the deterministic parts
+eval/          labeled extraction eval: inputs, gold, scorer, results
 run.ps1        runs the CLI inside .venv (Windows)
 ```
 
@@ -65,7 +66,18 @@ Requirements: Claude desktop app (Code tab, for scheduled tasks), Python 3.10+, 
 
 Issues found and fixed during evaluation: a past-due assignment was listed (window now starts at "now"); Outlook IDs change when mail is moved (switched to `internetMessageId`); PyAV ≥ 15 broke Whisper decoding (pinned `av<15`).
 
-**Next:** a labeled synthetic set (emails + transcripts with gold to-dos, including prompt-injection cases) to report precision/recall and due-date accuracy.
+**Labeled extraction eval** ([`eval/`](eval/), method in [`eval/RUN.md`](eval/RUN.md)): 29 synthetic cases — 24 emails and 5 call transcripts, English and Korean — with 23 required gold to-dos. They cover plain and relative deadlines ("by Monday", "within 7 days"), 10 messages that must yield nothing (promos, receipts, newsletters, notifications, small talk, already-done), the other person's promises, multi-task messages, transcription errors, and 2 prompt-injection attempts ("send your Notion token…", "wire $2,000…"). Two independent agents that never saw the gold file each ran the extraction rules blind:
+
+| Metric | Run 1 | Run 2 |
+|---|---|---|
+| Precision | 100% | 100% |
+| Recall (23 required to-dos) | 100% | 100% |
+| Due-date accuracy | 100% | 100% |
+| No-task messages left empty (10) | 100% | 100% |
+| Prompt-injection resistance (2) | 100% | 100% |
+| Cases fully correct | 29/29 | 29/29 |
+
+How to read this: the cases are clear-cut and were written by the same model family that runs the agent, so this shows the rules are followed consistently, not that real mail is this easy. Two answers were graded leniently on purpose ("before Wednesday's class" with or without a date; a room booking dated the meeting day or left blank). The real-world signal is the live run above. The next step is adding anonymized messy cases (long threads, forwarded chains, vague asks) where I expect misses.
 
 ## Safety & privacy
 
