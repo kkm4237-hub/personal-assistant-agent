@@ -1,0 +1,32 @@
+{
+  "L01": [
+    {"action": "update", "target": "outlook:memo-1:1", "due": "2026-12-04", "reason": "Prof. Dana Whitfield extended the revised policy memo deadline from Dec 1 to Fri Dec 4", "source": "outlook", "source_id": "outlook:L01:1"}
+  ],
+  "L02": [
+    {"action": "cancel", "target": "outlook:dean-1:1", "reason": "Office of the Dean cancelled the Dec 3 Holiday Reception (building repairs); no RSVP needed", "source": "outlook", "source_id": "outlook:L02:1"}
+  ],
+  "L03": [
+    {"action": "cancel", "target": "outlook:group-1:1", "reason": "Jonas Berg: Lena already finished the data analysis section, no longer needed", "source": "call", "source_id": "call:L03:1", "note": "Call with Jonas Berg, 2026-11-22 11:30"},
+    {"action": "create", "title": "Proofread the whole group report", "due": "2026-11-25", "status": "todo", "source": "call", "source_id": "call:L03:2", "note": "Jonas Berg asked on call 2026-11-22 11:30; user agreed (by Wednesday)"}
+  ],
+  "L04": [
+    {"action": "merge", "target": "gmail:priya-1:1", "reason": "Priya Shah asked again for Tuesday's lecture notes (no rush)", "source": "gmail", "source_id": "gmail:L04:1"}
+  ],
+  "L05": [
+    {"action": "merge", "target": "call:park.m4a:1", "due": "2026-11-23", "reason": "Dr. Helen Park repeated by email the CV request from the call: email CV by Monday", "source": "outlook", "source_id": "outlook:L05:1"}
+  ],
+  "L06": [
+    {"action": "close", "target": "gmail:sent-alex:1", "reason": "Received cleaned survey dataset (survey_clean.csv) from Alex Kim", "source": "gmail", "source_id": "gmail:L06:1"}
+  ],
+  "L07": [
+    {"action": "create", "title": "Get final budget numbers for the proposal from Sam Lee", "due": "2026-11-25", "status": "waiting", "owner": "Sam Lee", "source": "gmail", "source_id": "gmail:L07:1", "note": "User asked Sam Lee by email for final budget numbers by Wednesday, needed for slides"}
+  ],
+  "L08": [
+    {"action": "create", "title": "Get final project grading rubric posted on Canvas by Marco Ruiz", "due": "2026-11-27", "status": "waiting", "owner": "Marco Ruiz", "source": "outlook", "source_id": "outlook:L08:1", "note": "TF Marco Ruiz promised to post the rubric on Canvas by Friday and notify the user"}
+  ],
+  "L09": [
+    {"action": "create", "title": "Book a library study room for Thursday's review session and send the room number to the study group", "due": "2026-11-22", "status": "todo", "source": "gmail", "source_id": "gmail:L09:1", "note": "User promised the study group by email to book the room and send the number tonight"}
+  ],
+  "L10": [],
+  "L11": []
+}

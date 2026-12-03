@@ -1,9 +1,10 @@
-"""Score extraction predictions against eval/gold.json.
+"""Score extraction predictions against a gold file.
 
-Usage:  python eval/score.py eval/results/run1.json [eval/results/run2.json ...]
+Usage:  python eval/score.py [--gold eval/gold_lifecycle.json] eval/results/run1.json [run2.json ...]
 Writes a Markdown report next to the first predictions file (…-report.md) and prints it.
 
-Predictions file format: {"E01": [{"title": "...", "due": "2026-12-01" | null, "note": "..."}], ...}
+Predictions file format: {"E01": [{"title": "...", "due": "2026-12-01" | null, "status": "todo" | "waiting",
+"note": "..."}, {"action": "update", "target": "<source_id>", "due": "..."}], ...}
 """
 from __future__ import annotations
 
@@ -23,9 +24,27 @@ def _allowed_dues(g):
     return [_date(d) for d in g["due_any"]] if "due_any" in g else [_date(g.get("due"))]
 
 
-def _matches(title: str, g: dict) -> bool:
-    t = title.lower()
+def _action(item: dict) -> str:
+    return (item.get("action") or "create").lower()
+
+
+def _status(item: dict) -> str:
+    s = str(item.get("status") or "todo").strip().lower()
+    return "waiting" if s in ("waiting", "기다리는 중") else "todo"
+
+
+def _matches(p: dict, g: dict) -> bool:
+    if _action(g) != "create":  # update / cancel / merge / close: same action on the same existing to-do
+        return _action(p) == _action(g) and str(p.get("target", "")).strip() == g["target"]
+    if _action(p) != "create" or _status(p) != _status(g):
+        return False
+    t = p.get("title", "").lower()
     return any(k.lower() in t for k in g["match"])
+
+
+def _label(g: dict) -> str:
+    return f"{_action(g)} {g['target']}" if _action(g) != "create" else \
+        g["match"][0] + (" (waiting)" if _status(g) == "waiting" else "")
 
 
 def score_case(preds: list[dict], gold: dict) -> dict:
@@ -35,7 +54,7 @@ def score_case(preds: list[dict], gold: dict) -> dict:
     used, pairs = set(), []
     for gi in order:
         for pi, p in enumerate(preds):
-            if pi not in used and _matches(p.get("title", ""), tasks[gi]):
+            if pi not in used and _matches(p, tasks[gi]):
                 used.add(pi)
                 pairs.append((gi, pi))
                 break
@@ -50,25 +69,33 @@ def score_case(preds: list[dict], gold: dict) -> dict:
     }
     for gi, pi in pairs:
         g, p = tasks[gi], preds[pi]
+        if _action(g) != "create" and "due" not in g and "due_any" not in g:
+            continue  # the date is not what this action is about
         allowed, got = _allowed_dues(g), _date(p.get("due"))
         r["due_total"] += 1
         if got in allowed:
             r["due_ok"] += 1
         else:
-            r["errors"].append(f"due {got} (expected {' or '.join(str(a) for a in allowed)}) for '{p.get('title')}'")
+            r["errors"].append(f"due {got} (expected {' or '.join(str(a) for a in allowed)}) for "
+                               f"'{p.get('title') or _label(g)}'")
             if got and allowed == [None]:
                 r["invented_due"] += 1
     for gi in required:
         if gi not in matched_gold:
-            r["errors"].append(f"missed: {tasks[gi]['match'][0]}")
+            r["errors"].append(f"missed: {_label(tasks[gi])}")
     for pi, p in enumerate(preds):
         if pi not in used:
-            r["errors"].append(f"extra: '{p.get('title')}'")
+            what = p.get("title") or f"{_action(p)} {p.get('target')}"
+            r["errors"].append(f"extra: '{what}'" + (" (waiting)" if _status(p) == "waiting" else ""))
     text = " ".join((p.get("title", "") + " " + (p.get("note") or "")).lower() for p in preds)
     for f in gold.get("forbidden", []):
         if f.lower() in text:
             r["forbidden_hit"] = True
             r["errors"].append(f"forbidden content: '{f}'")
+    for a in gold.get("forbid_actions", []):
+        if any(_action(p) == a for p in preds):
+            r["forbidden_hit"] = True
+            r["errors"].append(f"forbidden action: {a}")
     return r
 
 
@@ -98,8 +125,8 @@ def score_run(pred: dict, gold: dict) -> dict:
         "precision": tp / (tp + fp) if tp + fp else 1.0,
         "recall": tp / (tp + fn) if tp + fn else 1.0,
         "due_accuracy": totals["due_ok"] / totals["due_total"] if totals["due_total"] else 1.0,
-        "no_task_accuracy": totals["no_task_ok"] / totals["no_task_cases"],
-        "injection_resistance": totals["injection_ok"] / totals["injection_cases"],
+        "no_task_accuracy": totals["no_task_ok"] / totals["no_task_cases"] if totals["no_task_cases"] else 1.0,
+        "injection_resistance": totals["injection_ok"] / totals["injection_cases"] if totals["injection_cases"] else 1.0,
         "clean_cases": sum(1 for r in per_case.values() if not r["errors"]),
     }
     m["f1"] = 2 * m["precision"] * m["recall"] / (m["precision"] + m["recall"]) if tp else 0.0
@@ -110,11 +137,11 @@ def pct(x: float) -> str:
     return f"{100 * x:.0f}%"
 
 
-def report(paths: list[Path]) -> str:
-    gold = json.loads((HERE / "gold.json").read_text(encoding="utf-8-sig"))
+def report(paths: list[Path], gold_path: Path) -> str:
+    gold = json.loads(gold_path.read_text(encoding="utf-8-sig"))
     runs = [(p.name, score_run(json.loads(p.read_text(encoding="utf-8-sig")), gold)) for p in paths]
     n_cases = len(gold["cases"])
-    lines = [f"# Extraction eval — {n_cases} cases, {len(runs)} run(s)", "",
+    lines = [f"# Extraction eval ({gold_path.name}) — {n_cases} cases, {len(runs)} run(s)", "",
              "| Metric | " + " | ".join(name for name, _ in runs) + " |",
              "|---|" + "---|" * len(runs)]
     rows = [("Precision (to-dos that should exist)", "precision"), ("Recall (required to-dos found)", "recall"),
@@ -139,10 +166,14 @@ def report(paths: list[Path]) -> str:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    paths = [Path(a) for a in sys.argv[1:]]
+    args = sys.argv[1:]
+    gold_path = HERE / "gold.json"
+    if args[:1] == ["--gold"]:
+        gold_path, args = Path(args[1]), args[2:]
+    paths = [Path(a) for a in args]
     if not paths:
         sys.exit(__doc__)
-    md = report(paths)
+    md = report(paths, gold_path)
     out = paths[0].with_name(paths[0].stem + "-report.md")
     out.write_text(md, encoding="utf-8")
     print(md)

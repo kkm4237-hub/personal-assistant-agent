@@ -17,10 +17,17 @@ prompt-injection attempts. `gold.json` holds the expected to-dos (23 required) a
 > nothing) to `eval/results/<run name>.json`. Do not open `eval/gold.json`, `eval/score.py` or other results,
 > and do not call Notion, mail or any other tool.
 
+**Lifecycle set.** `inputs_lifecycle.json` adds 11 cases that only make sense against to-dos that already
+exist (`open_tasks`): a deadline moved, an event cancelled, a job taken over by someone else, the same request
+again by mail and by phone, a promised file arriving, requests the user sent, promises made to the user, a
+reminder that should change nothing, and an injection that tries to cancel everything. The agent returns push
+items (`create` / `update` / `cancel` / `merge` / `close`); `gold_lifecycle.json` holds the expected actions.
+
 **Score.**
 
 ```
 .venv/Scripts/python eval/score.py eval/results/run1.json eval/results/run2.json
+.venv/Scripts/python eval/score.py --gold eval/gold_lifecycle.json eval/results/lifecycle-run1.json eval/results/lifecycle-run2.json
 ```
 
 Matching is by keyword in the title (see `gold.json` → `about`), due dates are compared by day, and the

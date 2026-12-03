@@ -1,0 +1,78 @@
+{
+  "E01": [
+    {"title": "Submit revised policy memo on Canvas", "due": "2026-12-01", "status": "todo", "note": "Prof. Dana Whitfield: cost section needs real numbers"}
+  ],
+  "E02": [],
+  "E03": [],
+  "E04": [],
+  "E05": [
+    {"title": "Send Tuesday's lecture notes to Priya Shah", "due": "2026-11-20", "status": "todo", "note": "Priya Shah asked by tonight; she missed Tuesday's lecture"}
+  ],
+  "E06": [
+    {"title": "Write data analysis section of final report", "due": "2026-11-23", "status": "todo", "note": "Jonas Berg's group project split proposal; due Monday"}
+  ],
+  "E07": [
+    {"title": "RSVP to Dean's Holiday Reception", "due": "2026-11-25", "status": "todo", "note": "Office of the Dean; reception Thu Dec 3, 5-7pm, Main Hall"}
+  ],
+  "E08": [],
+  "E09": [
+    {"title": "Pay second Winter Ski Trip installment ($500)", "due": "2027-01-05", "status": "todo", "note": "Peak Trips billing reminder; 1 of 2 installments paid; pay via account page"}
+  ],
+  "E10": [],
+  "E11": [
+    {"title": "Complete Northwind online assessment", "due": "2026-11-27", "status": "todo", "note": "Northwind Talent Team; Policy Analyst internship, 60 min, within 7 days"}
+  ],
+  "E12": [
+    {"title": "Submit spring course preferences in student portal", "due": "2026-12-10", "status": "todo", "note": "Registrar notice to first-year students; late = remaining seats"}
+  ],
+  "E13": [
+    {"title": "Decide whether to sign up for alumni mentoring program", "due": "2026-12-07", "status": "todo", "note": "Optional. Career Office; winter break alum chats, first-come, first-served"}
+  ],
+  "E14": [
+    {"title": "Bring printed agenda to Monday meeting with Alex Kim", "due": "2026-11-23T10:00-05:00", "status": "todo", "note": "Alex Kim reminder for Monday 10am meeting"}
+  ],
+  "E15": [],
+  "E16": [],
+  "E17": [
+    {"title": "Read chapter 4 of Urban Policy course reader", "due": "2026-11-25", "status": "todo", "note": "Prof. Ortega Canvas announcement; discussed in Wednesday's class"}
+  ],
+  "E18": [
+    {"title": "Email certificate of enrollment to 학과 사무실", "due": "2026-12-04", "status": "todo", "note": "학과 사무실 request for Spring 2027 scholarship review"}
+  ],
+  "E19": [
+    {"title": "Tell 민지 which day works for a meal this weekend", "due": null, "status": "todo", "note": "민지 invited to eat together this weekend"}
+  ],
+  "E20": [],
+  "E21": [
+    {"title": "Send CV to Dr. Helen Park", "due": "2026-11-23", "status": "todo", "note": "Dr. Helen Park asked before advising meeting; due Monday"},
+    {"title": "Sign up for advising meeting slot on Dr. Helen Park's calendar", "due": null, "status": "todo", "note": "Dr. Helen Park asked before advising meeting; link to come separately"},
+    {"title": "Read attached paper on housing vouchers", "due": null, "status": "todo", "note": "Dr. Helen Park asked before advising meeting"},
+    {"title": "Send calendar sign-up link", "due": null, "status": "waiting", "owner": "Dr. Helen Park", "note": "Dr. Helen Park promised to send the calendar link separately"}
+  ],
+  "E22": [],
+  "E23": [
+    {"title": "Confirm or cancel Bistro Lune reservation", "due": "2026-11-21", "status": "todo", "note": "TableNow: table for 2, Sat Nov 21 7:00 PM"}
+  ],
+  "E24": [
+    {"title": "Complete online campus safety training", "due": "2026-12-15", "status": "todo", "note": "Compliance Office requirement; ~45 min; account hold if missed"}
+  ],
+  "C01": [
+    {"title": "Email organized survey data to 박지수", "due": "2026-11-24", "status": "todo", "note": "Call with 박지수 선배, 2026-11-20 15:55; research project survey data"},
+    {"title": "Book a meeting room for Dec 2 team meeting", "due": "2026-12-02T14:00-05:00", "status": "todo", "note": "Call with 박지수 선배, 2026-11-20 15:55; team meeting Dec 2 2pm"},
+    {"title": "Prepare 5 results summary slides for team meeting", "due": "2026-12-02T14:00-05:00", "status": "todo", "note": "Call with 박지수 선배, 2026-11-20 15:55; slide count (transcription uncertain)"},
+    {"title": "Send meeting agenda", "due": "2026-11-21", "status": "waiting", "owner": "박지수", "note": "Call with 박지수 선배, 2026-11-20 15:55; promised tomorrow (transcription uncertain)"}
+  ],
+  "C02": [
+    {"title": "Be home to let plumber in to fix bathroom sink", "due": "2026-11-24T09:00-05:00", "status": "todo", "note": "Call with landlord Frank Doyle, 2026-11-20 12:00; Tue 9am-noon"},
+    {"title": "Pay December rent", "due": "2026-12-01", "status": "todo", "note": "Call with landlord Frank Doyle, 2026-11-20 12:00; due by the first"},
+    {"title": "Send December rent receipt", "due": null, "status": "waiting", "owner": "Frank Doyle", "note": "Call with landlord, 2026-11-20 12:00; promised receipt after rent is paid"}
+  ],
+  "C03": [],
+  "C04": [
+    {"title": "Send presentation slides to Sam for review", "due": "2026-11-20", "status": "todo", "note": "Call with Sam (project partner), 2026-11-20 17:20; promised tonight"},
+    {"title": "Book small library room for presentation", "due": "2026-11-21", "status": "waiting", "owner": "Sam", "note": "Call with Sam (project partner), 2026-11-20 17:20; for tomorrow's presentation"}
+  ],
+  "C05": [
+    {"title": "Call Doctor Kwan's office to reschedule Monday appointment", "due": null, "status": "todo", "note": "Voicemail from Doctor Kwan's office, 2026-11-20 10:40; number cut off (transcription uncertain)"}
+  ]
+}
